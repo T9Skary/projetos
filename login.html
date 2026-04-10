@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>SISTEMA - LOGIN</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <div class="login-box">
+        <h1>[ ACESSO RESTRITO ]</h1>
+        <p>Identifique-se para acessar o terminal.</p>
+        
+        <input type="text" id="user" placeholder="USUÁRIO" autocomplete="off">
+        <input type="password" id="pass" placeholder="SENHA">
+        
+        <button onclick="fazerLogin()">AUTENTICAR</button>
+        
+        <div id="mensagem-erro" class="cmd-error"></div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

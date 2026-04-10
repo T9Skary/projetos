@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.O. - Database</title>
+    <link rel="stylesheet" href="styles.css"> </head>
+<body>
+    <div class="container">
+        <h1>Banco de Dados</h1>
+        <p class="cmd-ok">Acesso autorizado. Listando registros...</p>
+        
+        <table style="width: 100%; margin-top: 20px; color: #e0e0e0; border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid #00ff41;">
+                <th>ID</th>
+                <th>Usuário</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>01</td>
+                <td>Administrador do Sistema</td>
+                <td style="color: #00ff41;">Online</td>
+            </tr>
+            <tr>
+                <td>02</td>
+                <td>Usuário Comum</td>
+                <td style="color: #ff4444;">Offline</td>
+            </tr>
+        </table>
+
+        <br>
+        <a href="index.html" style="color: #00ff41; text-decoration: none;">[ Voltar ao Terminal ]</a>
+    </div>
+    <script>
+    async function carregarDadosDoBanco() {
+        try {
+            const resposta = await fetch('/api/logs');
+            const dados = await resposta.json();
+            
+            const tabelaCorpo = document.getElementById('corpo-tabela');
+            tabelaCorpo.innerHTML = ""; // Limpa a tabela antes de carregar
+
+            dados.forEach(log => {
+                const linha = `
+                    <tr>
+                        <td>${log.id}</td>
+                        <td>${log.comando}</td>
+                        <td>${log.data}</td>
+                    </tr>
+                `;
+                tabelaCorpo.innerHTML += linha;
+            });
+        } catch (erro) {
+            console.error("Erro ao carregar DB real:", erro);
+        }
+    }
+
+    // Carrega os dados assim que a página abrir
+    window.onload = carregarDadosDoBanco;
+</script>
+</body>
+</html>

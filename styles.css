@@ -1,0 +1,147 @@
+/* 1. Reset básico para tirar margens chatas que vêm no navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Estilizando o corpo da página */
+body {
+    background-color: #121212; /* Preto grafite */
+    color: #00ff41;           /* Verde "Matrix/Terminal" */
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;           /* Faz ocupar a tela inteira */
+}
+
+/* 3. Estilizando o título */
+h1 {
+    border-bottom: 2px solid #00ff41;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 4. Criando uma área para o conteúdo (parecendo um console) */
+.container {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+    width: 80%;
+    max-width: 600px;
+}
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    background: #000;
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    padding: 10px;
+    outline: none;
+}
+
+button {
+    background: #00ff41;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#terminal-output {
+    background: #000;
+    height: 200px;
+    overflow-y: auto; /* Cria scroll se tiver muita mensagem */
+    padding: 10px;
+    border: 1px solid #333;
+    text-align: left;
+}
+
+#terminal-output p {
+    margin-bottom: 5px;
+    font-size: 14px;
+    border-left: 3px solid #00ff41;
+    padding-left: 8px;
+}
+.cmd-user {
+    color: #00ff41;
+    font-weight: bold;
+}
+
+.cmd-ok {
+    color: #e0e0e0;
+    border-left: 3px solid #00ff41;
+    padding-left: 8px;
+}
+
+.cmd-error {
+    color: #ff4444;
+    background-color: rgba(255, 0, 0, 0.1);
+    border-left: 3px solid #ff4444;
+    padding-left: 8px;
+    font-style: italic;
+}
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #0a0a0a;
+}
+
+.login-box {
+    background: #000;
+    padding: 30px;
+    border: 1px solid #00ff00;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+    text-align: center;
+    width: 300px;
+}
+
+.login-box h1 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background: #111;
+    border: 1px solid #333;
+    color: #00ff00;
+    outline: none;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    background: #00ff00;
+    color: #000;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #00cc00;
+}
+
+#mensagem-erro {
+    margin-top: 15px;
+    font-size: 0.8rem;
+    min-height: 1em;
+}
